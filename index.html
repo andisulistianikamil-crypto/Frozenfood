@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#D87355" />
+  <title>Dapur Praktis — Lauk Beku Rumahan, Siap Saji dalam 5 Menit</title>
+  <meta name="description" content="Dapur Praktis menghadirkan lauk beku rumahan tanpa pengawet: Dimsum Ayam, Nugget Homemade, Ayam Ungkep, Tahu Bakso, dan Sambal Frozen. Siap saji dalam 5 menit, pesan via WhatsApp." />
+  <meta name="keywords" content="frozen food rumahan, dimsum ayam, nugget homemade, ayam ungkep, tahu bakso, sambal frozen, lauk beku praktis" />
+  <meta property="og:title" content="Dapur Praktis — Lauk Beku Rumahan" />
+  <meta property="og:description" content="Lauk beku rumahan, tanpa pengawet, siap saji dalam 5 menit." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Three.js (CDN) for 3D hero -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#menu-utama">Lewati ke konten utama</a>
+
+  <!-- ============== HEADER ============== -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="#hero" class="brand" aria-label="Dapur Praktis beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 19h18" />
+            <path d="M5 19V11a7 7 0 0 1 14 0v8" />
+            <path d="M12 4v2" />
+            <path d="M9 2h6" />
+            <path d="M7 11h10" opacity="0.4" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Dapur Praktis</span>
+          <span class="brand-tag">Frozen Food Rumahan</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navigasi utama">
+        <a href="#menu-utama" class="nav-link" data-target="menu-utama">Menu Utama</a>
+        <a href="#keunggulan" class="nav-link" data-target="keunggulan">Keunggulan</a>
+        <a href="#tips-cerita" class="nav-link" data-target="tips-cerita">Tips &amp; Cerita</a>
+        <a href="admin.html" class="nav-link">Admin</a>
+        <button class="btn btn-wa btn-sm js-wa-direct" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          Pesan via WhatsApp
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-btn" id="cart-open" aria-label="Buka keranjang belanja" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          </svg>
+          <span class="cart-badge" aria-hidden="true">0</span>
+        </button>
+        <button class="menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="main-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ============== HERO ============== -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="section-eyebrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.39 7.36H22l-6.19 4.5L18.2 21 12 16.5 5.8 21l2.39-7.14L2 9.36h7.61z"/></svg>
+            Dapur Rumahan Sejak 2024
+          </span>
+          <h1 class="hero-headline" id="hero-title">
+            Lauk Beku Rumahan Enak &amp; Praktis,
+            <span class="accent">Siap Saji dalam 5 Menit.</span>
+          </h1>
+          <p class="hero-sub">
+            Tanpa pengawet, dibuat segar dari dapur kami. Cukup goreng atau kukus,
+            nikmati kehangatan masakan rumah kapan saja — untuk keluarga, anak kos,
+            atau pekerja kantoran yang sibuk.
+          </p>
+          <div class="hero-ctas">
+            <a href="#menu-utama" class="btn btn-primary btn-lg">
+              Lihat Menu Favorit
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#cara-pemesanan" class="btn btn-secondary btn-lg">Cara Pemesanan</a>
+          </div>
+          <div class="hero-meta">
+            <div class="hero-stat">
+              <span class="hero-stat-num">5 Menit</span>
+              <span class="hero-stat-label">Siap disajikan</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-num">100%</span>
+              <span class="hero-stat-label">Tanpa pengawet</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-num">6+</span>
+              <span class="hero-stat-label">Varian menu</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <canvas id="hero-3d"></canvas>
+          <div class="hero-visual-fallback">
+            <span class="fallback-orb"></span>
+            <span class="fallback-orb"></span>
+            <span class="fallback-orb"></span>
+          </div>
+          <div class="hero-float-card fcy">
+            <span class="ico terracotta">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </span>
+            <div>
+              <div class="label">Segar</div>
+              <div class="value">Dibekukan harian</div>
+            </div>
+          </div>
+          <div class="hero-float-card fcz">
+            <span class="ico forest">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-12V5l-8-3-8 3v5c0 8 8 12 8 12z"/></svg>
+            </span>
+            <div>
+              <div class="label">Aman</div>
+              <div class="value">Tanpa pengawet</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== BENTO FEATURES ============== -->
+    <section class="section" id="keunggulan" aria-labelledby="keunggulan-title">
+      <div class="container">
+        <span class="section-eyebrow">Mengapa Dapur Praktis</span>
+        <h2 class="section-title" id="keunggulan-title">Dibuat di Rumah, Disajikan seperti di Rumah</h2>
+        <p class="section-subtitle">
+          Kami percaya lauk harian tidak harus repot. Setiap produk dibuat dengan bahan
+          segar pilihan, dimasak sampai matang sempurna, lalu dibekukan untuk menjaga
+          rasa alami sampai ke meja makan Anda.
+        </p>
+
+        <div class="bento-grid">
+          <div class="bento-card featured" data-reveal>
+            <span class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-12V5l-8-3-8 3v5c0 8 8 12 8 12z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <h3>100% Tanpa Pengawet</h3>
+            <p>
+              Bahan segar pilihan, dimasak dan dibekukan tanpa bahan kimia tambahan.
+              Aman dikonsumsi seluruh keluarga, termasuk anak-anak. Rasa tetap alami
+              seperti masakan rumah, bukan cita rasa pabrikan.
+            </p>
+          </div>
+
+          <div class="bento-card" data-reveal data-reveal-delay="60">
+            <span class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <h3>Cepat &amp; Praktis</h3>
+            <p>Siap dalam 5–10 menit. Pilih goreng, kukus, atau air-fry sesuai selera.</p>
+          </div>
+
+          <div class="bento-card" data-reveal data-reveal-delay="120">
+            <span class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20" opacity="0.4"/><path d="M4 12a8 8 0 0 1 16 0"/><path d="M4 12a8 8 0 0 0 16 0" opacity="0.4"/></svg>
+            </span>
+            <h3>Sistem Fresh-Frozen</h3>
+            <p>Dibekukan langsung setelah matang untuk mengunci rasa alami dan nutrisi.</p>
+          </div>
+
+          <div class="bento-card" data-reveal data-reveal-delay="180">
+            <span class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </span>
+            <h3>Pesan Mudah</h3>
+            <p>Dikirim instan dengan kemasan vacuum kedap udara, kesegaran terjaga sampai tujuan.</p>
+          </div>
+
+          <div class="bento-card" data-reveal data-reveal-delay="240">
+            <span class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
+            </span>
+            <h3>Resep Rumahan Asli</h3>
+            <p>Dari dapur keluarga, bukan resep pabrikan. Cita rasa yang tetap konsisten.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== PRODUCT SHOWCASE ============== -->
+    <section class="section" id="menu-utama" aria-labelledby="menu-title" style="background: linear-gradient(180deg, transparent, rgba(247,241,229,0.55), transparent);">
+      <div class="container">
+        <span class="section-eyebrow">Menu Favorit</span>
+        <h2 class="section-title" id="menu-title">Pilih Lauk Beku Favoritmu</h2>
+        <p class="section-subtitle">
+          Setiap menu dibuat segar, dikemas vacuum, dan dibekukan langsung setelah matang.
+          Tambahkan ke keranjang atau beli langsung via WhatsApp — pesananmu akan kami konfirmasi stok dan ongkir.
+        </p>
+
+        <div class="filter-bar">
+          <div class="filter-chips" role="tablist" aria-label="Filter kategori produk">
+            <button class="chip active" data-filter="Semua" role="tab" aria-selected="true">Semua</button>
+            <button class="chip" data-filter="Siap Goreng" role="tab" aria-selected="false">Siap Goreng</button>
+            <button class="chip" data-filter="Siap Kukus" role="tab" aria-selected="false">Siap Kukus</button>
+            <button class="chip" data-filter="Sambal & Pelengkap" role="tab" aria-selected="false">Sambal &amp; Pelengkap</button>
+          </div>
+          <label class="filter-search" aria-label="Cari produk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="product-search" placeholder="Cari produk…" />
+          </label>
+        </div>
+
+        <div class="product-grid" id="product-grid" aria-live="polite" aria-busy="true">
+          <!-- Products injected by app.js -->
+          <noscript>
+            <p class="form-hint">JavaScript diperlukan untuk menampilkan menu. Hubungi kami via WhatsApp untuk pemesanan.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== HOW TO ORDER ============== -->
+    <section class="section" id="cara-pemesanan" aria-labelledby="howto-title">
+      <div class="container">
+        <span class="section-eyebrow">Cara Pemesanan</span>
+        <h2 class="section-title text-center" id="howto-title">Pesan dalam 4 Langkah Mudah</h2>
+        <p class="section-subtitle mx-auto text-center">
+          Tanpa aplikasi tambahan, tanpa akun. Cukup pilih menu, kirim via WhatsApp,
+          dan kami antar ke daerah Anda.
+        </p>
+
+        <div class="steps-grid">
+          <div class="step-card" data-reveal>
+            <div class="step-num">1</div>
+            <h4>Pilih Menu</h4>
+            <p>Telusuri menu favorit, tambahkan ke keranjang sesuai kebutuhan keluarga.</p>
+          </div>
+          <div class="step-card" data-reveal data-reveal-delay="80">
+            <div class="step-num">2</div>
+            <h4>Kirim via WhatsApp</h4>
+            <p>Checkout otomatis membuat pesan terstruktur berisi daftar pesananmu.</p>
+          </div>
+          <div class="step-card" data-reveal data-reveal-delay="160">
+            <div class="step-num">3</div>
+            <h4>Konfirmasi &amp; Bayar</h4>
+            <p>Kami konfirmasi stok, ongkir, dan total. Bayar via transfer atau e-wallet.</p>
+          </div>
+          <div class="step-card" data-reveal data-reveal-delay="240">
+            <div class="step-num">4</div>
+            <h4>Diterima &amp; Dimasak</h4>
+            <p>Pesanan dikirim vacuum. Tinggal goreng/kukus 5 menit, langsung siap saji.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== MICROBLOG ============== -->
+    <section class="section" id="tips-cerita" aria-labelledby="blog-title" style="background: linear-gradient(180deg, transparent, rgba(239,236,225,0.6), transparent);">
+      <div class="container">
+        <span class="section-eyebrow">Tips &amp; Cerita</span>
+        <h2 class="section-title" id="blog-title">Dari Dapur Kami untuk Anda</h2>
+        <p class="section-subtitle">
+          Tips memasak, panduan penyimpanan, dan cerita dapur seputar frozen food rumahan
+          yang membantu Anda mendapatkan hasil terbaik dari setiap pesanan.
+        </p>
+
+        <div class="blog-grid" id="blog-grid" aria-live="polite">
+          <!-- Posts injected by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== TESTIMONIALS ============== -->
+    <section class="section" id="testimoni" aria-labelledby="testi-title">
+      <div class="container">
+        <span class="section-eyebrow">Cerita Pelanggan</span>
+        <h2 class="section-title text-center" id="testi-title">Yang Mereka Katakan</h2>
+        <div style="text-align:center;">
+          <span class="demo-note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Demo — Cerita Pelanggan Dapur Praktis (ilustratif)
+          </span>
+        </div>
+
+        <div class="testi-grid">
+          <article class="testi-card" data-reveal>
+            <p class="testi-text">"Sebagai ibu yang bekerja, waktu masak sangat terbatas. Dimsum dan nugget Dapur Praktis jadi penyelamat sarapan anak-anak. Rasa seperti buatan sendiri, tanpa pengawet. Anak-anak suka sekali."</p>
+            <div class="testi-author">
+              <span class="testi-avatar" aria-hidden="true">SR</span>
+              <div>
+                <div class="testi-name">Siti Rahmawati</div>
+                <div class="testi-role">Ibu Rumah Tangga</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="testi-card" data-reveal data-reveal-delay="80">
+            <p class="testi-text">"Anak kos di sini. Stok frozen food Dapur Praktis bikin hidup lebih sehat, gak makan mie instan tiap hari. Ayam ungkepnya enak banget, cukup goreng 3 menit jadi lauk makan."</p>
+            <div class="testi-author">
+              <span class="testi-avatar" aria-hidden="true">AP</span>
+              <div>
+                <div class="testi-name">Andi Pratama</div>
+                <div class="testi-role">Anak Kos / Mahasiswa</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="testi-card" data-reveal data-reveal-delay="160">
+            <p class="testi-text">"Bekerja di kantor sampai malam, masak dari nol susah. Sambal frozen dan tahu bakso Dapur Praktis jadi stok wajib di freezer. Pengiriman cepat, kemasan rapi vacuum."</p>
+            <div class="testi-author">
+              <span class="testi-avatar" aria-hidden="true">DK</span>
+              <div>
+                <div class="testi-name">Dewi Kusuma</div>
+                <div class="testi-role">Pekerja Kantoran</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== CTA BANNER ============== -->
+    <section class="section--tight" aria-label="Ajakan pemesanan">
+      <div class="container">
+        <div class="cta-banner" data-reveal>
+          <h2>Pesan Hari Ini, Saji Besok Pagi</h2>
+          <p>Stok dibuat segar setiap hari. Pesan sekarang via WhatsApp untuk pengiriman instan ke daerah Anda.</p>
+          <button class="btn btn-wa btn-lg js-wa-direct" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+            Chat via WhatsApp Sekarang
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============== FOOTER ============== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-brand footer-col">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 19h18" /><path d="M5 19V11a7 7 0 0 1 14 0v8" /><path d="M12 4v2" /><path d="M9 2h6" />
+          </svg>
+        </span>
+        <h4 style="color:#fff; font-family: var(--font-heading); font-size:1.2rem;">Dapur Praktis</h4>
+        <p>Lauk beku rumahan, tanpa pengawet, siap saji dalam 5 menit. Dibuat dari dapur keluarga untuk keluarga Indonesia.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram Dapur Praktis">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" aria-label="TikTok Dapur Praktis">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1z"/></svg>
+          </a>
+          <a href="#" class="js-wa-direct" aria-label="WhatsApp Dapur Praktis">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Jelajahi</h4>
+        <ul>
+          <li><a href="#menu-utama">Menu Utama</a></li>
+          <li><a href="#keunggulan">Keunggulan</a></li>
+          <li><a href="#tips-cerita">Tips &amp; Cerita</a></li>
+          <li><a href="#cara-pemesanan">Cara Pemesanan</a></li>
+          <li><a href="#testimoni">Testimoni</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <div class="footer-contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="#" class="js-wa-direct">+62 812-3456-7890</a>
+        </div>
+        <div class="footer-contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:halo@dapurpraktis.id">halo@dapurpraktis.id</a>
+        </div>
+        <div class="footer-contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Area Pengiriman: Jabodetabek &amp; sekitar</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Operasional</h4>
+        <div class="footer-contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Senin–Sabtu, 08.00–20.00 WIB</span>
+        </div>
+        <div class="footer-contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Pengiriman instan tiap hari</span>
+        </div>
+        <div class="footer-contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          <span>Pembayaran: Transfer, e-Wallet, COD</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> Dapur Praktis — Frozen Food Rumahan. Dibuat dengan ❤ dari dapur rumah. <a href="admin.html">Akses Admin</a></p>
+    </div>
+  </footer>
+
+  <!-- ============== CART DRAWER ============== -->
+  <div class="cart-overlay" id="cart-overlay" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <div class="cart-header">
+      <h3 id="cart-title">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Keranjang <span class="count">0 item</span>
+      </h3>
+      <button class="cart-close" aria-label="Tutup keranjang">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="cart-body" id="cart-body"></div>
+    <div class="cart-footer" id="cart-footer" style="display:none;">
+      <p class="cart-note">Pesanan akan dikirim via WhatsApp untuk konfirmasi stok &amp; ongkir.</p>
+      <div class="cart-summary">
+        <span class="label">Subtotal</span>
+        <span class="total">Rp 0</span>
+      </div>
+      <div style="display:flex; gap: 0.5rem;">
+        <button class="btn btn-secondary btn-block" id="cart-clear" type="button">Kosongkan</button>
+        <button class="btn btn-wa btn-block" id="cart-checkout" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          Checkout via WhatsApp
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============== ARTICLE MODAL ============== -->
+  <div class="modal-overlay" id="article-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="article-modal-title">
+      <button class="modal-close" aria-label="Tutup artikel">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="modal-media"></div>
+      <div class="modal-body">
+        <span class="modal-cat"></span>
+        <h2 class="modal-title" id="article-modal-title"></h2>
+        <p class="modal-date"></p>
+        <div class="modal-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/app.js" defer></script>
+  <script src="js/motion.js" defer></script>
+  <script>
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

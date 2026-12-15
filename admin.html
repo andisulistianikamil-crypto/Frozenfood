@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0F1B36" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Admin Dashboard — Dapur Praktis</title>
+  <meta name="description" content="Dashboard admin demo Dapur Praktis: kelola produk dan artikel frozen food via localStorage. Bukan untuk produksi." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="admin-body">
+
+  <!-- ============== LOGIN VIEW ============== -->
+  <div id="login-view" class="login-wrap">
+    <div class="login-card">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 19h18" /><path d="M5 19V11a7 7 0 0 1 14 0v8" /><path d="M12 4v2" /><path d="M9 2h6" />
+        </svg>
+      </span>
+      <h1>Admin Dapur Praktis</h1>
+      <p class="sub">Masuk untuk mengelola produk dan artikel toko Anda.</p>
+
+      <div class="login-demo-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span><strong>Sesi Demo / LocalStorage Only.</strong> Bukan untuk Produksi. Tidak ada autentikasi nyata; siapa pun dapat masuk dengan kredensial di bawah ini. Data tersimpan di browser Anda saja.</span>
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="login-user">Username <span class="req">*</span></label>
+          <input type="text" id="login-user" class="form-control" autocomplete="username" placeholder="admin" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-pass">Password <span class="req">*</span></label>
+          <input type="password" id="login-pass" class="form-control" autocomplete="current-password" placeholder="••••••••" required />
+        </div>
+        <p class="form-error" id="login-error" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-block btn-lg">Masuk</button>
+        <button type="button" class="btn btn-ghost btn-block" id="fill-demo" style="margin-top:0.5rem;">Isi otomatis (admin / admin123)</button>
+      </form>
+
+      <p class="form-hint" style="margin-top:1rem; text-align:center;">
+        Kredensial demo: <strong>admin</strong> / <strong>admin123</strong>
+      </p>
+      <p style="text-align:center; margin-top:1rem;">
+        <a href="index.html">← Kembali ke halaman toko</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ============== DASHBOARD VIEW ============== -->
+  <div id="dashboard-view" style="display:none;">
+    <div class="admin-sidebar-overlay" id="admin-sidebar-overlay" aria-hidden="true"></div>
+    <div class="admin-layout">
+      <!-- Sidebar -->
+      <aside class="admin-sidebar" id="admin-sidebar" aria-label="Navigasi admin">
+        <a href="index.html" class="admin-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 19h18" /><path d="M5 19V11a7 7 0 0 1 14 0v8" /><path d="M12 4v2" /><path d="M9 2h6" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Dapur Praktis</span>
+            <span class="brand-tag">Admin Panel</span>
+          </span>
+        </a>
+
+        <nav class="admin-nav" aria-label="Menu admin">
+          <button class="admin-nav-link active" data-panel="overview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+            Overview
+          </button>
+          <button class="admin-nav-link" data-panel="products">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            Kelola Produk
+          </button>
+          <button class="admin-nav-link" data-panel="blog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Kelola Artikel/Blog
+          </button>
+          <button class="admin-nav-link js-view-site">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Lihat Toko
+          </button>
+        </nav>
+
+        <div class="admin-sidebar-footer">
+          <button class="admin-nav-link js-logout" style="color: rgba(255,255,255,0.7);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Logout
+          </button>
+          <p style="margin-top:1rem;">v1.0 · Demo localStorage</p>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <div class="admin-main">
+        <div class="admin-topbar">
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <button class="admin-mobile-toggle" id="admin-sidebar-toggle" aria-label="Buka menu admin">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <div>
+              <h1 id="panel-title">Overview</h1>
+              <p class="sub" id="panel-sub">Ringkasan toko dan aktivitas terbaru</p>
+            </div>
+          </div>
+          <div class="admin-topbar-actions">
+            <button class="btn btn-secondary btn-sm js-view-site" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Lihat Toko
+            </button>
+            <button class="btn btn-danger btn-sm js-logout" type="button">Logout</button>
+          </div>
+        </div>
+
+        <!-- ============== OVERVIEW PANEL ============== -->
+        <section class="admin-panel active" id="panel-overview" aria-labelledby="ov-title">
+          <h2 id="ov-title" class="sr-only">Ringkasan Overview</h2>
+
+          <div class="metrics-grid">
+            <div class="metric-card terracotta">
+              <div class="metric-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              </div>
+              <div class="metric-info">
+                <span class="metric-value" id="metric-products">0</span>
+                <span class="metric-label">Total Produk</span>
+              </div>
+            </div>
+            <div class="metric-card olive">
+              <div class="metric-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div class="metric-info">
+                <span class="metric-value" id="metric-posts">0</span>
+                <span class="metric-label">Total Artikel</span>
+              </div>
+            </div>
+            <div class="metric-card forest">
+              <div class="metric-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              </div>
+              <div class="metric-info">
+                <span class="metric-value" id="metric-categories">0</span>
+                <span class="metric-label">Kategori Aktif</span>
+              </div>
+            </div>
+            <div class="metric-card golden">
+              <div class="metric-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div class="metric-info">
+                <span class="metric-value" id="metric-available">0/0</span>
+                <span class="metric-label">Status Operasional: <span class="status-pill available" id="op-status">Buka</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="data-table-wrap" style="margin-top:1.5rem;">
+            <div class="table-toolbar">
+              <h3 style="font-size:1.1rem;">Produk Terbaru</h3>
+              <button class="btn btn-primary btn-sm" data-panel="products" id="goto-products">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Kelola Produk
+              </button>
+            </div>
+            <div id="recent-products" style="padding:1rem; display:flex; flex-direction:column; gap:0.75rem;"></div>
+          </div>
+        </section>
+
+        <!-- ============== PRODUCTS PANEL ============== -->
+        <section class="admin-panel" id="panel-products" aria-labelledby="products-title">
+          <h2 id="products-title" class="sr-only">Kelola Produk</h2>
+
+          <div class="panel-header">
+            <div>
+              <h3>Daftar Produk</h3>
+              <p class="form-hint">Total <span id="product-count">0</span> produk. Perubahan langsung tampil di halaman toko setelah refresh.</p>
+            </div>
+            <button class="btn btn-primary" id="add-product-btn" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Tambah Produk
+            </button>
+          </div>
+
+          <div class="data-table-wrap">
+            <div class="table-toolbar">
+              <label class="filter-search" aria-label="Cari produk">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="product-search" placeholder="Cari nama / kategori…" />
+              </label>
+              <span class="form-hint">Klik Edit untuk mengubah, Hapus untuk menghapus.</span>
+            </div>
+            <div class="data-table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Produk</th>
+                    <th>Harga</th>
+                    <th>Satuan</th>
+                    <th>Stok</th>
+                    <th>Badge</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="product-tbody"></tbody>
+              </table>
+              <div class="empty-state" id="product-empty" style="display:none; border:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                <h3>Belum ada produk</h3>
+                <p>Tambahkan produk pertamamu dengan tombol di atas.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============== BLOG PANEL ============== -->
+        <section class="admin-panel" id="panel-blog" aria-labelledby="blog-title">
+          <h2 id="blog-title" class="sr-only">Kelola Artikel</h2>
+
+          <div class="panel-header">
+            <div>
+              <h3>Daftar Artikel</h3>
+              <p class="form-hint">Total <span id="post-count">0</span> artikel. 3 artikel terbaru tampil di halaman toko.</p>
+            </div>
+            <button class="btn btn-primary" id="add-post-btn" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Tambah Artikel
+            </button>
+          </div>
+
+          <div class="data-table-wrap" style="margin-bottom:1.5rem;">
+            <div class="table-toolbar">
+              <label class="filter-search" aria-label="Cari artikel">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="post-search" placeholder="Cari judul / kategori…" />
+              </label>
+              <span class="form-hint">Klik kartu untuk Edit, tombol Hapus untuk menghapus.</span>
+            </div>
+          </div>
+
+          <div class="admin-blog-grid" id="admin-blog-grid"></div>
+          <div class="empty-state" id="blog-empty" style="display:none; border:none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <h3>Belum ada artikel</h3>
+            <p>Tulis tips, resep, atau cerita dapur pertamamu dengan tombol di atas.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== PRODUCT MODAL ============== -->
+  <div class="admin-modal-overlay" id="product-modal" aria-hidden="true">
+    <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+      <div class="admin-modal-header">
+        <h3 id="product-modal-title">Tambah Produk</h3>
+        <button class="admin-modal-close" aria-label="Tutup">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="product-form" novalidate>
+        <div class="admin-modal-body">
+          <div class="form-group">
+            <label class="form-label" for="product-name">Nama Produk <span class="req">*</span></label>
+            <input type="text" id="product-name" class="form-control" placeholder="Contoh: Dimsum Ayam" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="product-price">Harga (Rp) <span class="req">*</span></label>
+              <input type="number" id="product-price" class="form-control" min="0" step="500" placeholder="28000" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="product-unit">Satuan</label>
+              <input type="text" id="product-unit" class="form-control" placeholder="/ 10 pcs" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="product-category">Kategori <span class="req">*</span></label>
+              <select id="product-category" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="product-stock">Status Stok <span class="req">*</span></label>
+              <select id="product-stock" class="form-control" required></select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Badge</label>
+            <div class="badge-input-wrap" id="product-badge-chips"></div>
+            <select id="product-badge-select" class="badge-select" style="margin-top:0.5rem;"></select>
+            <p class="form-hint">Tandai produk sebagai Terlaris, Stok Terbatas, atau New untuk ditampilkan di kartu produk.</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="product-description">Deskripsi <span class="req">*</span></label>
+            <textarea id="product-description" class="form-control" rows="3" placeholder="Deskripsi singkat produk — bahan, cara masak, porsi…" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Gambar Produk</label>
+            <div class="image-upload">
+              <div class="image-preview" id="product-image-preview"></div>
+              <div class="image-upload-fields">
+                <div class="file-input-wrap">
+                  <input type="file" id="product-image-file" class="file-input" accept="image/*" aria-label="Unggah gambar produk" />
+                  <label for="product-image-file" class="file-input-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    Unggah dari File (maks 1.5MB)
+                  </label>
+                </div>
+                <input type="text" id="product-image-url" class="form-control" placeholder="atau tempel URL gambar…" />
+              </div>
+            </div>
+            <p class="form-hint">File diunggah sebagai Base64 ke localStorage. Untuk gambar besar, gunakan URL gambar host eksternal.</p>
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn btn-secondary js-modal-cancel">Batal</button>
+          <button type="submit" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Simpan Produk
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============== POST MODAL ============== -->
+  <div class="admin-modal-overlay" id="post-modal" aria-hidden="true">
+    <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="post-modal-title">
+      <div class="admin-modal-header">
+        <h3 id="post-modal-title">Tambah Artikel</h3>
+        <button class="admin-modal-close" aria-label="Tutup">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="post-form" novalidate>
+        <div class="admin-modal-body">
+          <div class="form-group">
+            <label class="form-label" for="post-title">Judul Artikel <span class="req">*</span></label>
+            <input type="text" id="post-title" class="form-control" placeholder="Contoh: Cara Menggoreng Dimsum agar Kulit Tetap Lembut" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="post-date">Tanggal <span class="req">*</span></label>
+              <input type="date" id="post-date" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="post-category">Kategori <span class="req">*</span></label>
+              <select id="post-category" class="form-control" required></select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="post-excerpt">Ringkasan <span class="req">*</span></label>
+            <textarea id="post-excerpt" class="form-control" rows="2" placeholder="Ringkasan singkat 1-2 kalimat untuk preview kartu artikel." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="post-content">Konten <span class="req">*</span></label>
+            <textarea id="post-content" class="form-control" rows="8" placeholder="Tulis konten lengkap artikel. Pisahkan paragraf dengan baris kosong." required></textarea>
+            <p class="form-hint">Konten ditampilkan utuh saat pelanggan membuka artikel dari halaman toko.</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Gambar Artikel</label>
+            <div class="image-upload">
+              <div class="image-preview" id="post-image-preview"></div>
+              <div class="image-upload-fields">
+                <div class="file-input-wrap">
+                  <input type="file" id="post-image-file" class="file-input" accept="image/*" aria-label="Unggah gambar artikel" />
+                  <label for="post-image-file" class="file-input-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    Unggah dari File (maks 1.5MB)
+                  </label>
+                </div>
+                <input type="text" id="post-image-url" class="form-control" placeholder="atau tempel URL gambar…" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn btn-secondary js-modal-cancel">Batal</button>
+          <button type="submit" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Simpan Artikel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============== CONFIRM DIALOG ============== -->
+  <div class="admin-modal-overlay" id="confirm-modal" aria-hidden="true">
+    <div class="admin-modal confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-msg">
+      <div class="admin-modal-body">
+        <div class="confirm-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <h3 id="confirm-title">Konfirmasi Hapus</h3>
+        <p id="confirm-msg">Apakah Anda yakin?</p>
+      </div>
+      <div class="admin-modal-footer">
+        <button type="button" class="btn btn-secondary" id="confirm-cancel">Batal</button>
+        <button type="button" class="btn btn-danger" id="confirm-ok">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/admin.js" defer></script>
+</body>
+</html>
